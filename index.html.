@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبادرة أمان ورحمة</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #fdfbfb; text-align: center; padding: 20px; }
+        .game-card { background: white; max-width: 500px; margin: auto; padding: 25px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 5px solid #a1c4fd; }
+        h1 { color: #2c3e50; font-size: 22px; }
+        .status-bar { display: flex; justify-content: space-around; background: #f0f7ff; padding: 10px; border-radius: 15px; margin-bottom: 20px; font-weight: bold; color: #3498db; }
+        .story-text { font-size: 1.1rem; color: #444; margin-bottom: 30px; line-height: 1.7; min-height: 80px; }
+        .choice-btn { background: linear-gradient(135deg, #6dd5ed, #2193b0); color: white; border: none; padding: 15px; margin: 10px 0; border-radius: 50px; cursor: pointer; font-size: 16px; width: 100%; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .choice-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .restart-btn { background: #27ae60; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="game-card">
+    <h1>🕊️ مبادرة أمان ورحمة</h1>
+    
+    <div class="status-bar">
+        <span>الشجاعة: <span id="bravery">0</span></span>
+        <span>الرحمة: <span id="kindness">0</span></span>
+    </div>
+
+    <div id="game-ui">
+        <p class="story-text" id="story">نور يمشي في حوش المدرسة، ويرى المتنمر يحاول أخذ طعام زميله الصغير.. ماذا سيفعل؟</p>
+        <div id="choices">
+            <button class="choice-btn" onclick="play(10, 0, 'نور وقف بشجاعة وقال: القوة مش في الأذية! المتنمر خجل من نفسه وترك الطالب.')">المواجهة بشجاعة 🛡️</button>
+            <button class="choice-btn" onclick="play(0, 10, 'نور ساعد الزميل وابتسم له، ثم ذهب ليخبر المعلمة لتساعدهم بحكمة.')">مساعدة الزميل برحمة ❤️</button>
+        </div>
+        <button id="restart" class="choice-btn restart-btn" onclick="location.reload()">العب مرة أخرى 🔄</button>
+    </div>
+</div>
+
+<script>
+    let bCount = 0;
+    let kCount = 0;
+
+    function play(b, k, msg) {
+        bCount += b;
+        kCount += k;
+        document.getElementById('bravery').innerText = bCount;
+        document.getElementById('kindness').innerText = kCount;
+        document.getElementById('story').innerText = msg;
+        document.getElementById('choices').style.display = 'none';
+        document.getElementById('restart').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
